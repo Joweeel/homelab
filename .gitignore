@@ -1,0 +1,22 @@
+# Secrets: never commit these
+.env
+*.env
+!.env.example
+*.key
+*.pem
+
+# App data and uploads
+data/
+appdata/
+*.db
+*.sqlite
+
+# Backups made while editing
+*.bak
+*.bak2
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
