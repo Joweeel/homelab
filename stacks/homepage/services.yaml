@@ -1,0 +1,53 @@
+- Core:
+    - AdGuard Home:
+        icon: adguard-home
+        href: http://192.168.1.51
+        description: DNS & ad blocking
+    - Vaultwarden:
+        icon: vaultwarden
+        href: https://docker-host.<your-tailnet>.ts.net/
+        description: Password manager
+    - n8n:
+        icon: n8n
+        href: http://192.168.1.51:5678
+        description: Automation
+
+- Media:
+    - Immich:
+        icon: immich
+        href: http://192.168.1.51:2283
+        description: Photo backup
+
+- Network:
+    - Nginx Proxy Manager:
+        icon: nginx-proxy-manager
+        href: http://192.168.1.12:81
+        description: Reverse proxy
+
+- Finance:
+    - Securo:
+        icon: /icons/securo.png
+        href: http://192.168.1.51:3002
+        description: Personal finance
+
+- Monitoring:
+    - Uptime Kuma:
+        icon: uptime-kuma
+        href: http://192.168.1.51:3001
+        description: Service status
+    - Beszel:
+        icon: beszel
+        href: http://192.168.1.51:8090
+        description: System stats
+
+- Home:
+    - Wardrowbe:
+        icon: /icons/wardrowbe.svg
+        href: http://192.168.1.51:3003
+        description: Wardrobe organizer
+
+- Health:
+    - Tally:
+        icon: /icons/tally.svg
+        href: https://docker-host.<your-tailnet>.ts.net:10000
+        description: Food and macro tracker
