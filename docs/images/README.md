@@ -19,12 +19,12 @@ You can also do it on github.com: open this folder, choose **Add file > Upload f
 | --- | --- | --- |
 | `rack-photo.png` | A photo of the mini rack with the lights on | README |
 | `homarr-dashboard.png` | Your Homarr board with the apps and status dots | README, Homarr guide |
-| `proxmox-summary.png` | Proxmox web UI with the three containers running | README, Proxmox guide |
-| `beszel-stats.png` | Beszel with CPU, RAM and disk graphs | README, Services guide |
-| `uptime-kuma.png` | Uptime Kuma with your monitors green | README, Services guide |
-| `adguard-home.png` | AdGuard dashboard with the blocked queries chart | README, Networking guide |
-| `immich-library.png` | Your Immich timeline | README, Services guide |
-| `nutritrace-diary.png` | A day of logging in NutriTrace | README, NutriTrace guide |
+| `proxmox-summary.png` | Proxmox web UI with the three containers running | Proxmox guide |
+| `beszel-stats.png` | Beszel with CPU, RAM and disk graphs | Services guide |
+| `uptime-kuma.png` | Uptime Kuma with your monitors green | Services guide |
+| `adguard-home.png` | AdGuard dashboard with the blocked queries chart | Networking guide |
+| `immich-library.png` | Your Immich timeline | Services guide |
+| `nutritrace-diary.png` | A day of logging in NutriTrace | NutriTrace guide |
 
 Only show things that are working. This repo is about the finished setup, not the attempts.
 
