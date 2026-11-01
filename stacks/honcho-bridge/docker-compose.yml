@@ -1,0 +1,20 @@
+# The small bridge between Open WebUI and Honcho (long-term memory).
+# Open WebUI calls this container, and this container calls Honcho.
+# No ports are published. It is only reachable from the shared ai-net network.
+services:
+  honcho-tools:
+    image: georgelpreput/open-webui-honcho:latest
+    container_name: honcho-tools
+    restart: unless-stopped
+    environment:
+      - HONCHO_BASE_URL=http://honcho-api:8000
+      # Honcho runs with auth off on a private network, so this is just a placeholder.
+      - HONCHO_API_KEY=not-needed
+      - HONCHO_DEFAULT_WORKSPACE=homelab
+      - TOOL_SERVER_API_KEY=${TOOL_SERVER_API_KEY}
+    networks:
+      - ai-net
+
+networks:
+  ai-net:
+    external: true

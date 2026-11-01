@@ -1,0 +1,19 @@
+# Put this next to Honcho's own docker-compose.yml.
+# Compose reads it automatically. It joins the API and the worker to the
+# shared ai-net network so they can reach OmniRoute, and so the bridge
+# can reach the API as "honcho-api".
+services:
+  api:
+    networks:
+      default: {}
+      ai-net:
+        aliases:
+          - honcho-api
+  deriver:
+    networks:
+      default: {}
+      ai-net: {}
+
+networks:
+  ai-net:
+    external: true
