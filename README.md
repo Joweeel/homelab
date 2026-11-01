@@ -22,6 +22,7 @@
   <a href="docs/02-docker-host.md"><b>Docker host</b></a> &nbsp;·&nbsp;
   <a href="docs/03-networking.md"><b>Networking</b></a> &nbsp;·&nbsp;
   <a href="docs/04-services.md"><b>Services</b></a> &nbsp;·&nbsp;
+  <a href="docs/05-ai-stack.md"><b>AI stack</b></a> &nbsp;·&nbsp;
   <a href="docs/troubleshooting.md"><b>Troubleshooting</b></a>
 </p>
 
@@ -98,7 +99,7 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
     </td>
     <td valign="top">
       <h3>🤖 Ollama + Open WebUI</h3>
-      Local AI on its own container so it can't hog the rest.
+      Local models and a chat page, in their own container so they can't hog the rest.
       <br><sub>port 3001 on its own LXC</sub>
     </td>
   </tr>
@@ -136,6 +137,23 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
       <br><sub>port 3000</sub>
     </td>
   </tr>
+  <tr>
+    <td valign="top">
+      <h3>🔀 OmniRoute</h3>
+      One address for many free AI providers, with fallback when one runs out.
+      <br><sub>port 20128 on the AI LXC</sub>
+    </td>
+    <td valign="top">
+      <h3>🧠 Honcho</h3>
+      Long-term memory, so every chat can remember what I've told it.
+      <br><sub>port 8000, internal only</sub>
+    </td>
+    <td valign="top">
+      <h3>💾 Backups</h3>
+      Whole-container backups with Proxmox's own tool, kept on the USB drive.
+      <br><sub>see the maintenance guide</sub>
+    </td>
+  </tr>
 </table>
 
 ## How it fits together
@@ -168,6 +186,8 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 | [Services](docs/04-services.md) | What each stack does and how it's set up |
 | [Tally](docs/tally/setup.md) | Setup, plus the [Gemini 404 fix](docs/tally/gemini-404-fix.md) and [live search](docs/tally/search-grounding.md) |
 | [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) vs [Homepage](docs/dashboards/homepage.md) |
+| [The AI stack](docs/05-ai-stack.md) | Ollama, OmniRoute, Open WebUI and Honcho memory, and how they connect |
+| [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
 | [NutriTrace](docs/nutritrace/install.md) | Install, plus [using it on an iPhone](docs/nutritrace/ios-pwa.md) |
 | [Troubleshooting](docs/troubleshooting.md) | Things that broke and how I fixed them |
 
@@ -181,6 +201,9 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 - Browser cameras (barcode scanners) only work over HTTPS. `tailscale serve` is the easy fix.
 - Changing a `.env` needs `docker compose up -d --force-recreate`. A plain restart keeps the old values.
 - A hardcoded AI model name will eventually 404. Check which models your key can use before blaming the network.
+- API keys are usually shown in full only once. Copy them the moment they appear, and update every app that uses them when you refresh one.
+- Docker's published ports skip `ufw`. Keep internal services off the network by joining a shared Docker network instead of publishing a port.
+- Set the size of an AI memory database's vectors before anything is stored. It can't be changed afterward.
 
 </details>
 
@@ -196,7 +219,11 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
     ├── tally/
     ├── homepage/
     ├── homarr/
-    └── nutritrace/
+    ├── nutritrace/
+    ├── omniroute/
+    ├── chat/            Open WebUI
+    ├── honcho/
+    └── honcho-bridge/
 ```
 
 </details>
