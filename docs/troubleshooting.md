@@ -79,3 +79,61 @@ Add the address you're using to `HOMEPAGE_ALLOWED_HOSTS`. See the [Homepage guid
 ## Brave can't open `*.ts.net`
 
 Turn off Brave's **Use secure DNS** setting. It overrides Tailscale's DNS.
+
+## Homarr's Uptime Kuma widget says 404
+
+**You'll see:** `Response error 404` from `.../api/status-page/default`.
+
+**Why:** Homarr reads a *status page* in Uptime Kuma, and there isn't one with that name.
+
+**Fix:** in Uptime Kuma, open **Status Pages → New Status Page**, give it a slug like `homelab`, add your monitors and save. Check that `http://192.168.1.51:3001/status/homelab` loads. In Homarr, edit the Uptime Kuma item, use the status page slug option, and enter `homelab`.
+
+## `git push` is rejected: "fetch first"
+
+Something changed on GitHub that your server doesn't have, often a README edit made on github.com.
+
+```bash
+git fetch
+git log --oneline HEAD..origin/main
+git pull --rebase
+```
+
+If the README conflicts and yours is the good one, keep it. During a rebase, "theirs" means your own commit:
+
+```bash
+git checkout --theirs README.md
+git add README.md
+GIT_EDITOR=true git rebase --continue
+git push
+```
+
+Don't paste README HTML into GitHub's web editor. It flattens the layout.
+
+## Open WebUI says "no models available"
+
+Open WebUI can't list models from OmniRoute. See [the AI stack guide](05-ai-stack.md#3-open-webui-pointed-at-omniroute). The usual causes are a wrong or revoked OmniRoute key, or an old key saved in Open WebUI's own settings, which win over `.env`.
+
+## OmniRoute returns 401
+
+The key was refreshed, deleted or never copied correctly. Create a new one, copy it the moment it appears, and update every place that uses it. Then recreate the containers that read it:
+
+```bash
+docker compose up -d --force-recreate
+```
+
+## Honcho won't start: the vector size doesn't match
+
+Honcho's database defaults to 1536-number embeddings. If your embeddings model makes a different size (mine makes 768), set `EMBEDDING_VECTOR_DIMENSIONS` and run `scripts/configure_embeddings.py` **before** anything is stored. After that, it refuses to change. The full order is in [the AI stack guide](05-ai-stack.md#4-honcho-the-memory).
+
+## A container's disk is almost full
+
+```bash
+docker system df
+docker builder prune -af
+```
+
+Then see [Maintenance](06-maintenance.md) for growing the disk.
+
+## A published Docker port ignores `ufw`
+
+Docker puts its own firewall rules in front of `ufw`, so `ufw` can't block ports Docker publishes. Bind the port to `127.0.0.1` in the compose file instead, or don't publish it and use a shared Docker network.

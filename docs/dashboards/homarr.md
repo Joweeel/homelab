@@ -34,6 +34,17 @@ Open `http://192.168.1.51:7575`. The first visit walks you through creating an a
 
 For apps that need HTTPS (like a barcode scanner), use the Tailscale HTTPS address as the link.
 
+## The Uptime Kuma widget
+
+Homarr doesn't read monitors directly. It reads an Uptime Kuma **status page**.
+
+1. In Uptime Kuma, go to **Status Pages → New Status Page**.
+2. Set a slug, like `homelab`, add your monitors and save.
+3. Check that `http://192.168.1.51:3001/status/homelab` loads.
+4. In Homarr, edit the Uptime Kuma item, choose the status page slug option, and enter `homelab`.
+
+If you leave the default, you get a 404 from `/api/status-page/default`.
+
 ## How the three compare
 
 | | Homepage | Homarr | Glance |

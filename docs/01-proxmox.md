@@ -41,7 +41,7 @@ apt update && apt full-upgrade
 | ID | Name | IP | What it does |
 | --- | --- | --- | --- |
 | 100 | `docker-host` | 192.168.1.51 | Runs nearly every app, as Docker stacks |
-| 101 | `ollama` | 192.168.1.52 | Ollama and Open WebUI |
+| 101 | `ollama` | 192.168.1.52 | The AI stack: Ollama, OmniRoute, Open WebUI and Honcho memory |
 | 102 | `nginxproxymanager` | 192.168.1.12 | Friendly `.lan` names |
 
 I use containers (LXC) instead of full VMs because they're much lighter, and with 16 GB of RAM every gigabyte counts. Only a few things get their own container. The rest live inside `docker-host`.

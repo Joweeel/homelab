@@ -25,7 +25,7 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 ## monitoring
 
 - **Uptime Kuma** (port 3001) pings everything and tells me when something goes down.
-- **Beszel** (port 8090) shows CPU, RAM and disk. It replaced Glances.
+- **Beszel** (port 8090) shows CPU, RAM and disk for every machine, with a small agent on each one. It replaced Glances. Setup is in [Maintenance](06-maintenance.md#beszel-watching-every-machine).
 
 <!-- 📸 docs/images/uptime-kuma.png -->
 ![Uptime Kuma status page](images/uptime-kuma.png)
@@ -45,7 +45,7 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 
 ## Local AI
 
-Ollama and Open WebUI live in their own container (CT 101 at `192.168.1.52`). Open WebUI runs on port 3001 there, and is published over HTTPS with `tailscale serve` on port 8443.
+Ollama, OmniRoute, Open WebUI and Honcho live in their own container (CT 101 at `192.168.1.52`). Open WebUI runs on port 3001 there, and is published over HTTPS with `tailscale serve` on port 8443. The full setup is in [The AI stack](05-ai-stack.md).
 
 ## Keeping things updated
 
@@ -57,4 +57,4 @@ docker compose logs --tail 30  # check that it came back happy
 
 Watchtower and Autoheal run on docker-host too, to keep containers updated and restart any that stop responding.
 
-**Previous:** [Networking](03-networking.md)
+**Previous:** [Networking](03-networking.md) · **Next:** [The AI stack](05-ai-stack.md)
