@@ -20,3 +20,8 @@ appdata/
 Thumbs.db
 .vscode/
 .idea/
+*.pem
+*.key
+*.crt
+letsencrypt/
+custom_ssl/
