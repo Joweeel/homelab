@@ -15,7 +15,7 @@ environment:
 
 ## Real logos instead of generic icons
 
-Homepage's built-in icon library didn't have Tally, Securo or Wardrowbe, so those tiles showed a generic picture. The fix is a folder of custom icons.
+Homepage's built-in icon library didn't have Tally or Securo, so those tiles showed a generic picture. The fix is a folder of custom icons.
 
 **1. Mount an icons folder** by adding this under `volumes:` in the compose file:
 
@@ -29,7 +29,6 @@ Homepage's built-in icon library didn't have Tally, Securo or Wardrowbe, so thos
 mkdir -p /opt/stacks/core/homepage-icons
 cp /opt/stacks/tally/public/tally-icon-512.svg /opt/stacks/core/homepage-icons/tally.svg
 cp /opt/stacks/securo/securo/favicons/apple-icon-180x180.png /opt/stacks/core/homepage-icons/securo.png
-cp /opt/stacks/wardrowbe/frontend/public/logo.svg /opt/stacks/core/homepage-icons/wardrowbe.svg
 ```
 
 **3. Point the tiles at them** with `icon: /icons/<file>` in `services.yaml`, then recreate only Homepage:
@@ -44,7 +43,7 @@ docker compose up -d homepage
 
 ## A mistake worth remembering
 
-I copied an SVG but saved it as `wardrowbe.png`, then pointed the tile at `wardrowbe.svg`. The tile asked for a file that didn't exist. The name in `services.yaml` has to match the real file, extension included. A hard refresh (Ctrl+Shift+R) also clears any cached broken icons.
+I copied an SVG but saved it as `<name>.png`, then pointed the tile at `<name>.svg`. The tile asked for a file that didn't exist. The name in `services.yaml` has to match the real file, extension included. A hard refresh (Ctrl+Shift+R) also clears any cached broken icons.
 
 ## Removing a tile
 

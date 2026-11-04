@@ -27,7 +27,7 @@ Open `http://192.168.1.51:7575`. The first visit walks you through creating an a
 
 ## Add your apps
 
-1. Upload custom logos under **Management > Media**. Tally, Securo and Wardrowbe weren't in the built-in library.
+1. Upload custom logos under **Management > Media**. Tally and Securo weren't in the built-in library.
 2. Edit the board and add an **App** widget for each service.
 3. Fill in the name, the URL and the icon.
 4. Turn on **ping**, and you get a green or red status dot.

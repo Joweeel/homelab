@@ -24,7 +24,6 @@ You can also do it on github.com: open this folder, choose **Add file > Upload f
 | `uptime-kuma.png` | Uptime Kuma with your monitors green | Services guide |
 | `adguard-home.png` | AdGuard dashboard with the blocked queries chart | Networking guide |
 | `immich-library.png` | Your Immich timeline | Services guide |
-| `nutritrace-diary.png` | A day of logging in NutriTrace | NutriTrace guide |
 
 Only show things that are working. This repo is about the finished setup, not the attempts.
 
