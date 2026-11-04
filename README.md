@@ -93,22 +93,12 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
       <br><sub>port 3002</sub>
     </td>
     <td valign="top">
-      <h3>👕 Wardrowbe</h3>
-      A wardrobe organizer, with Ollama doing the AI tagging.
-      <br><sub>port 3003</sub>
-    </td>
-    <td valign="top">
       <h3>🤖 Ollama + Open WebUI</h3>
       Local models and a chat page, in their own container so they can't hog the rest.
       <br><sub>port 3001 on its own LXC</sub>
     </td>
   </tr>
   <tr>
-    <td valign="top">
-      <h3>🍎 NutriTrace</h3>
-      Calorie and macro tracker with barcode scanning and AI meal photos.
-      <br><sub>port 8070</sub>
-    </td>
     <td valign="top">
       <h3>🥗 Tally</h3>
       The first calorie tracker I tried, still running side by side.
@@ -188,7 +178,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 | [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) vs [Homepage](docs/dashboards/homepage.md) |
 | [The AI stack](docs/05-ai-stack.md) | Ollama, OmniRoute, Open WebUI and Honcho memory, and how they connect |
 | [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
-| [NutriTrace](docs/nutritrace/install.md) | Install, plus [using it on an iPhone](docs/nutritrace/ios-pwa.md) |
 | [Troubleshooting](docs/troubleshooting.md) | Things that broke and how I fixed them |
 
 <details>
@@ -219,7 +208,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
     ├── tally/
     ├── homepage/
     ├── homarr/
-    ├── nutritrace/
     ├── omniroute/
     ├── chat/            Open WebUI
     ├── honcho/

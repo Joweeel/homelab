@@ -38,9 +38,7 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 | Stack | What it is | Port |
 | --- | --- | --- |
 | `securo` | Personal finance | 3002 |
-| `wardrowbe` | Wardrobe organizer | 3003 |
 | `tally` | Calorie tracker | 8060 |
-| `nutritrace` | Calorie tracker I'm comparing | 8070 |
 | `homarr` | The dashboard | 7575 |
 
 ## Local AI

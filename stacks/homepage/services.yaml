@@ -40,12 +40,6 @@
         href: http://192.168.1.51:8090
         description: System stats
 
-- Home:
-    - Wardrowbe:
-        icon: /icons/wardrowbe.svg
-        href: http://192.168.1.51:3003
-        description: Wardrobe organizer
-
 - Health:
     - Tally:
         icon: /icons/tally.svg

@@ -47,7 +47,7 @@ ufw enable
 ```
 
 - Port 22 first, so you don't lock yourself out of SSH.
-- `192.168.1.51` is `docker-host`, which Wardrowbe calls for photo tagging.
+- `192.168.1.51` is `docker-host`, so apps there can call Ollama if they need it.
 - `172.16.0.0/12` is Docker's internal range, which lets the stacks in this container (like Honcho) reach Ollama.
 
 > [!WARNING]

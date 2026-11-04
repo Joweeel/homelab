@@ -55,7 +55,7 @@ The model name is probably retired. See the [Gemini 404 fix](tally/gemini-404-fi
 
 ## The barcode camera says it "could not start"
 
-The page is on plain HTTP, and browsers block the camera there. Serve it over HTTPS, see [Tally setup](tally/setup.md) or the [iPhone guide](nutritrace/ios-pwa.md).
+The page is on plain HTTP, and browsers block the camera there. Serve it over HTTPS, see [Tally setup](tally/setup.md).
 
 ## Immich won't start after I replugged the USB drive
 
