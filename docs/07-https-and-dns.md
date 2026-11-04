@@ -66,9 +66,9 @@ Docker published ports skip `ufw`, so anyone on the Wi-Fi could still open `192.
 
 | Container | File | Incoming traffic allowed |
 |-----------|------|--------------------------|
-| CT 100 docker-host | `100.fw` | From NPM (`192.168.1.12`) and pve (`192.168.1.50`), DNS (tcp and udp 53), DHCP (udp 67), Tailscale (udp 41641), ping. Everything else is dropped. |
-| CT 101 ollama | `101.fw` | From NPM, docker-host (`192.168.1.51`) and pve, ping |
-| CT 102 NPM | `102.fw` | tcp 80 and 443, from docker-host and pve, ping |
+| CT 100 docker-host | `100.fw` | Everything from NPM (`192.168.1.12`) and pve (`192.168.1.50`). From anyone: DNS (tcp and udp 53), DHCP (udp 67), Tailscale (udp 41641) and ping. All else is dropped. |
+| CT 101 ollama | `101.fw` | Everything from NPM, docker-host (`192.168.1.51`) and pve, plus ping. All else is dropped. |
+| CT 102 NPM | `102.fw` | From anyone: tcp 80 and 443 (the client certificate check is what stops strangers) and ping. Everything from docker-host and pve. All else is dropped. |
 
 How the switches work:
 

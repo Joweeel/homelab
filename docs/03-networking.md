@@ -61,7 +61,7 @@ Your address looks like `https://docker-host.<your-tailnet>.ts.net`.
 
 ## Reverse proxy
 
-Nginx Proxy Manager lives in its own container at `192.168.1.12`, with the admin page on port 81. An access list called `local-and-tailscale` only lets in `192.168.1.0/24` and `100.64.0.0/10`. The plan is an AdGuard DNS rewrite so `*.lan` names point at it.
+Nginx Proxy Manager lives in its own container at `192.168.1.12`, with the admin page on port 81. An access list called `local-and-tailscale` only lets in `192.168.1.0/24` and `100.64.0.0/10`. An AdGuard DNS rewrite points every `*.lan` name at it. See [HTTPS and DNS](07-https-and-dns.md).
 
 ## A weird browser problem
 
