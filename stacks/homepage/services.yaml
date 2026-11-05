@@ -39,9 +39,3 @@
         icon: beszel
         href: http://192.168.1.51:8090
         description: System stats
-
-- Health:
-    - Tally:
-        icon: /icons/tally.svg
-        href: https://docker-host.<your-tailnet>.ts.net:10000
-        description: Food and macro tracker

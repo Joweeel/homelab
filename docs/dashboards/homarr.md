@@ -27,12 +27,12 @@ Open `http://192.168.1.51:7575`. The first visit walks you through creating an a
 
 ## Add your apps
 
-1. Upload custom logos under **Management > Media**. Tally and Securo weren't in the built-in library.
+1. Upload custom logos under **Management > Media**. Securo wasn't in the built-in library.
 2. Edit the board and add an **App** widget for each service.
 3. Fill in the name, the URL and the icon.
 4. Turn on **ping**, and you get a green or red status dot.
 
-For apps that need HTTPS (like a barcode scanner), use the Tailscale HTTPS address as the link.
+For apps that need HTTPS, use the Tailscale HTTPS address as the link.
 
 ## The Uptime Kuma widget
 

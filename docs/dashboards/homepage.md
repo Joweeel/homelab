@@ -15,7 +15,7 @@ environment:
 
 ## Real logos instead of generic icons
 
-Homepage's built-in icon library didn't have Tally or Securo, so those tiles showed a generic picture. The fix is a folder of custom icons.
+Homepage's built-in icon library didn't have Securo, so that tile showed a generic picture. The fix is a folder of custom icons.
 
 **1. Mount an icons folder** by adding this under `volumes:` in the compose file:
 
@@ -27,7 +27,6 @@ Homepage's built-in icon library didn't have Tally or Securo, so those tiles sho
 
 ```bash
 mkdir -p /opt/stacks/core/homepage-icons
-cp /opt/stacks/tally/public/tally-icon-512.svg /opt/stacks/core/homepage-icons/tally.svg
 cp /opt/stacks/securo/securo/favicons/apple-icon-180x180.png /opt/stacks/core/homepage-icons/securo.png
 ```
 

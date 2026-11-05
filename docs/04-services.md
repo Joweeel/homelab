@@ -38,7 +38,6 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 | Stack | What it is | Port |
 | --- | --- | --- |
 | `securo` | Personal finance | 3002 |
-| `tally` | Calorie tracker | 8060 |
 | `homarr` | The dashboard | 7575 |
 
 ## Local AI

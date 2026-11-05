@@ -48,11 +48,9 @@
 <rect x="88" y="376" width="170" height="42" rx="9" fill="#1f2d4a" stroke="#334155" stroke-width="1.5"/>
 <text x="173.0" y="402.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">Securo</text>
 <rect x="272" y="376" width="170" height="42" rx="9" fill="#1f2d4a" stroke="#334155" stroke-width="1.5"/>
-<text x="357.0" y="402.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">Tally</text>
-<rect x="456" y="376" width="170" height="42" rx="9" fill="#1f2d4a" stroke="#334155" stroke-width="1.5"/>
-<text x="541.0" y="402.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">Homarr</text>
-<rect x="272" y="430" width="170" height="42" rx="9" fill="#1f2d4a" stroke="#2dd4bf" stroke-width="1.5"/>
-<text x="357.0" y="456.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">Tailscale</text>
+<text x="357.0" y="402.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">Homarr</text>
+<rect x="456" y="376" width="170" height="42" rx="9" fill="#1f2d4a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="541.0" y="402.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">Tailscale</text>
 <text x="355" y="512" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94a3b8" text-anchor="middle">Every app is its own Docker stack in /opt/stacks</text>
 <text x="355" y="534" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94a3b8" text-anchor="middle">AdGuard also hands out IP addresses for the whole network</text>
 <rect x="690" y="215" width="440" height="330" rx="14" fill="#16233f" stroke="#a78bfa" stroke-width="2"/>
