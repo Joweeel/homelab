@@ -54,7 +54,6 @@ One folder per stack, so a change to one app never touches the others:
 ├── media/         Immich
 ├── monitoring/    Uptime Kuma, Beszel
 ├── securo/
-├── tally/
 └── homarr/
 ```
 

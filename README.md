@@ -97,13 +97,6 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
       Local models and a chat page, in their own container so they can't hog the rest.
       <br><sub>port 3001 on its own LXC</sub>
     </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🥗 Tally</h3>
-      The first calorie tracker I tried, still running side by side.
-      <br><sub>port 8060</sub>
-    </td>
     <td valign="top">
       <h3>🧭 Homarr</h3>
       The dashboard that ties everything together.
@@ -174,7 +167,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 | [Docker host](docs/02-docker-host.md) | Setting up the LXC that runs everything |
 | [Networking](docs/03-networking.md) | AdGuard, Tailscale and HTTPS without headaches |
 | [Services](docs/04-services.md) | What each stack does and how it's set up |
-| [Tally](docs/tally/setup.md) | Setup, plus the [Gemini 404 fix](docs/tally/gemini-404-fix.md) and [live search](docs/tally/search-grounding.md) |
 | [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) vs [Homepage](docs/dashboards/homepage.md) |
 | [The AI stack](docs/05-ai-stack.md) | Ollama, OmniRoute, Open WebUI and Honcho memory, and how they connect |
 | [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
@@ -187,7 +179,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 
 - Tailscale's DNS can overwrite `/etc/resolv.conf` and break Docker pulls. Run it with `--accept-dns=false`.
 - A container can lose its gateway after Proxmox reboots. Set `gw=` in the container's config on the host, not just inside it.
-- Browser cameras (barcode scanners) only work over HTTPS. `tailscale serve` is the easy fix.
 - Changing a `.env` needs `docker compose up -d --force-recreate`. A plain restart keeps the old values.
 - A hardcoded AI model name will eventually 404. Check which models your key can use before blaming the network.
 - API keys are usually shown in full only once. Copy them the moment they appear, and update every app that uses them when you refresh one.
@@ -205,7 +196,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 .
 ├── docs/        Step-by-step guides, with screenshots in docs/images
 └── stacks/      Compose files and configs, one folder per stack
-    ├── tally/
     ├── homepage/
     ├── homarr/
     ├── omniroute/

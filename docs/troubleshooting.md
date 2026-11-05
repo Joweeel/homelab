@@ -49,14 +49,6 @@ Fix your `.env`, then recreate the container. A restart isn't enough:
 docker compose up -d --force-recreate
 ```
 
-## The AI feature returns 404
-
-The model name is probably retired. See the [Gemini 404 fix](tally/gemini-404-fix.md).
-
-## The barcode camera says it "could not start"
-
-The page is on plain HTTP, and browsers block the camera there. Serve it over HTTPS, see [Tally setup](tally/setup.md).
-
 ## Immich won't start after I replugged the USB drive
 
 `/mnt/photos` shows input/output errors because the old mount went stale. Remount it on the **Proxmox host**, not inside the container, and fix the ownership there too. See [Proxmox](01-proxmox.md).
