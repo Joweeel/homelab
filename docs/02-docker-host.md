@@ -49,7 +49,7 @@ One folder per stack, so a change to one app never touches the others:
 
 ```text
 /opt/stacks/
-├── core/          Homepage, Vaultwarden, AdGuard Home
+├── core/          Vaultwarden, AdGuard Home
 ├── automation/    n8n
 ├── media/         Immich
 ├── monitoring/    Uptime Kuma, Beszel

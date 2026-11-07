@@ -167,7 +167,7 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 | [Docker host](docs/02-docker-host.md) | Setting up the LXC that runs everything |
 | [Networking](docs/03-networking.md) | AdGuard, Tailscale and HTTPS without headaches |
 | [Services](docs/04-services.md) | What each stack does and how it's set up |
-| [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) vs [Homepage](docs/dashboards/homepage.md) |
+| [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) |
 | [The AI stack](docs/05-ai-stack.md) | Ollama, OmniRoute, Open WebUI and Honcho memory, and how they connect |
 | [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
 | [Troubleshooting](docs/troubleshooting.md) | Things that broke and how I fixed them |
@@ -196,7 +196,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 .
 ├── docs/        Step-by-step guides, with screenshots in docs/images
 └── stacks/      Compose files and configs, one folder per stack
-    ├── homepage/
     ├── homarr/
     ├── omniroute/
     ├── chat/            Open WebUI
