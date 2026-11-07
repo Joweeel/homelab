@@ -36,14 +36,14 @@ vzdump 100 101 102 --storage usb-backup --mode snapshot --compress zstd
 ls -lh /mnt/photos/backups/dump/
 ```
 
-- The first two lines add a folder on the USB drive as a backup location.
+- The first two lines add a folder on the hard drive as a backup location.
 - `--mode snapshot` backs up without stopping the container.
 - `zstd` compresses it.
 
 For a weekly one: **Datacenter → Backup → Add**, choose the storage, a schedule, the containers, and a retention (the last 3 or 4).
 
 > [!WARNING]
-> These backups sit on the same USB drive as the Immich photos, so one dead drive loses both. And the photos aren't in the container backups. A copy somewhere else is still on my to-do list.
+> These backups sit on the same hard drive as the Immich photos, so one dead drive loses both. And the photos aren't in the container backups. A copy somewhere else is still on my to-do list.
 >
 > Backups contain API keys and passwords. Never put them in this repo.
 

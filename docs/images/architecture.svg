@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="830" viewBox="0 0 1200 830" role="img" aria-labelledby="t d">
 <title id="t">Homelab architecture</title>
-<desc id="d">An HP ProDesk running Proxmox with three containers: docker-host with all the app stacks, an ollama container with Ollama, OmniRoute and Open WebUI, and a proxy container. A USB drive is shared into docker-host, and OmniRoute falls back across free cloud AI providers.</desc>
+<desc id="d">An HP ProDesk running Proxmox with three containers: docker-host with all the app stacks, an ollama container with Ollama, OmniRoute and Open WebUI, and a proxy container. A hard drive is shared into docker-host, and OmniRoute falls back across free cloud AI providers.</desc>
 <defs>
 <marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#60a5fa"/></marker>
 <marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2dd4bf"/></marker>
@@ -79,7 +79,7 @@
 <rect x="70" y="600" width="250" height="100" rx="14" fill="#16233f" stroke="#34d399" stroke-width="2"/>
 <ellipse cx="120" cy="632" rx="26" ry="9" fill="none" stroke="#34d399" stroke-width="2"/>
 <path d="M94 632 V668 A26 9 0 0 0 146 668 V632" fill="none" stroke="#34d399" stroke-width="2"/>
-<text x="164" y="640" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="start">USB photo drive</text>
+<text x="164" y="640" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="start">Photo hard drive</text>
 <text x="164" y="660" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#94a3b8" text-anchor="start">mounted at /mnt/photos</text>
 <text x="164" y="678" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#94a3b8" text-anchor="start">on the Proxmox host</text>
 <line x1="180" y1="600" x2="180" y2="567" stroke="#34d399" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a-teal)"/>

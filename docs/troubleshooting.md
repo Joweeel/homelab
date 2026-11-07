@@ -49,7 +49,7 @@ Fix your `.env`, then recreate the container. A restart isn't enough:
 docker compose up -d --force-recreate
 ```
 
-## Immich won't start after I replugged the USB drive
+## Immich won't start after I replugged the hard drive
 
 `/mnt/photos` shows input/output errors because the old mount went stale. Remount it on the **Proxmox host**, not inside the container, and fix the ownership there too. See [Proxmox](01-proxmox.md).
 
