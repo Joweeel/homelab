@@ -65,7 +65,7 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
     </td>
     <td width="33%" valign="top">
       <h3>📸 Immich</h3>
-      Photo backup that lives on my own USB drive instead of someone else's cloud.
+      Photo backup that lives on my own hard drive (HDD) instead of someone else's cloud.
       <br><sub>port 2283</sub>
     </td>
   </tr>
@@ -114,11 +114,6 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
       The private way in from my phone and laptop, from anywhere.
       <br><sub>on the host and in docker-host</sub>
     </td>
-    <td valign="top">
-      <h3>🏠 Homepage</h3>
-      My first dashboard. Retired, but its config is still here.
-      <br><sub>port 3000</sub>
-    </td>
   </tr>
   <tr>
     <td valign="top">
@@ -133,7 +128,7 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
     </td>
     <td valign="top">
       <h3>💾 Backups</h3>
-      Whole-container backups with Proxmox's own tool, kept on the USB drive.
+      Whole-container backups with Proxmox's own tool, kept on the hard drive.
       <br><sub>see the maintenance guide</sub>
     </td>
   </tr>
@@ -142,7 +137,7 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
 ## How it fits together
 
 <p align="center">
-  <img src="docs/images/architecture.svg" alt="Homelab diagram: a Proxmox host with docker-host, ollama and nginxproxymanager containers, a USB photo drive, and free cloud AI providers behind OmniRoute" width="100%">
+  <img src="docs/images/architecture.svg" alt="Homelab diagram: a Proxmox host with docker-host, ollama and nginxproxymanager containers, a photo hard drive, and free cloud AI providers behind OmniRoute" width="100%">
 </p>
 
 Only a few things get their own container. Everything else is a Docker stack inside `docker-host`, which keeps the 16 GB of RAM from running out.
@@ -163,11 +158,11 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 
 | Guide | What you'll get out of it |
 | --- | --- |
-| [Proxmox](docs/01-proxmox.md) | Install tips, repos, containers and the USB drive |
+| [Proxmox](docs/01-proxmox.md) | Install tips, repos, containers and the photo hard drive |
 | [Docker host](docs/02-docker-host.md) | Setting up the LXC that runs everything |
 | [Networking](docs/03-networking.md) | AdGuard, Tailscale and HTTPS without headaches |
 | [Services](docs/04-services.md) | What each stack does and how it's set up |
-| [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) vs [Homepage](docs/dashboards/homepage.md) |
+| [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) |
 | [The AI stack](docs/05-ai-stack.md) | Ollama, OmniRoute, Open WebUI and Honcho memory, and how they connect |
 | [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
 | [Troubleshooting](docs/troubleshooting.md) | Things that broke and how I fixed them |
@@ -196,7 +191,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 .
 ├── docs/        Step-by-step guides, with screenshots in docs/images
 └── stacks/      Compose files and configs, one folder per stack
-    ├── homepage/
     ├── homarr/
     ├── omniroute/
     ├── chat/            Open WebUI

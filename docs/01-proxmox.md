@@ -46,9 +46,9 @@ apt update && apt full-upgrade
 
 I use containers (LXC) instead of full VMs because they're much lighter, and with 16 GB of RAM every gigabyte counts. Only a few things get their own container. The rest live inside `docker-host`.
 
-## The USB photo drive
+## The photo hard drive
 
-My Immich photos live on a USB drive. The trick is to mount it on the Proxmox **host**, then share it into the container:
+My Immich photos live on a hard drive (HDD). The trick is to mount it on the Proxmox **host**, then share it into the container:
 
 ```bash
 mkdir -p /mnt/photos
