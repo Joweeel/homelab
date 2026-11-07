@@ -114,11 +114,6 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
       The private way in from my phone and laptop, from anywhere.
       <br><sub>on the host and in docker-host</sub>
     </td>
-    <td valign="top">
-      <h3>🏠 Homepage</h3>
-      My first dashboard. Retired, but its config is still here.
-      <br><sub>port 3000</sub>
-    </td>
   </tr>
   <tr>
     <td valign="top">

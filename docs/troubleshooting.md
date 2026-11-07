@@ -64,10 +64,6 @@ tailscale serve --bg http://localhost:8080
 
 `reset` clears every mapping, so re-add your other ones too.
 
-## Homepage says "Host validation failed"
-
-Add the address you're using to `HOMEPAGE_ALLOWED_HOSTS`. See the [Homepage guide](dashboards/homepage.md).
-
 ## Brave can't open `*.ts.net`
 
 Turn off Brave's **Use secure DNS** setting. It overrides Tailscale's DNS.

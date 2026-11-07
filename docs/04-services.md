@@ -6,7 +6,6 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 
 - **Vaultwarden** (port 8080) needs HTTPS because browsers only allow the password-vault crypto on a secure connection. Open it through the Tailscale HTTPS address, never the raw port.
 - **AdGuard Home** runs with `network_mode: host`.
-- **Homepage** (port 3000) is my old dashboard, kept around while I tested Homarr.
 
 ## automation
 
