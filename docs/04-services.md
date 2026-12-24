@@ -31,12 +31,6 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 | `scanopy` | Network map | 60072 |
 
 The downloads stack (Gluetun, qBittorrent and the Arr apps) runs in its own container, CT 104.
-| `jellyfin` | Movies and shows | 8096 |
-| `homeassistant` | Smart home | 8123 |
-| `matter-hub` | Connects Home Assistant to Alexa | 8482 |
-| `scanopy` | Network map | 60072 |
-
-The downloads stack (Gluetun, qBittorrent and the Arr apps) runs in its own container, CT 104.
 
 ## Keeping things updated
 

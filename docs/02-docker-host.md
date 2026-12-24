@@ -57,10 +57,6 @@ One folder per stack, so a change to one app never touches the others:
 ├── homeassistant/
 ├── matter-hub/
 ├── scanopy/
-├── jellyfin/
-├── homeassistant/
-├── matter-hub/
-├── scanopy/
 └── homarr/
 ```
 

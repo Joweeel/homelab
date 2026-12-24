@@ -34,7 +34,7 @@ Renaming (instead of deleting) means you can switch them back later. Then in the
 apt update && apt full-upgrade
 ```
 
-## My three containers
+## My four containers
 
 | ID | Name | IP | What it does |
 | --- | --- | --- | --- |
@@ -45,27 +45,32 @@ apt update && apt full-upgrade
 
 I use containers (LXC) instead of full VMs because they're much lighter, and with 16 GB of RAM every gigabyte counts. Only a few things get their own container. The rest live inside `docker-host`.
 
-## The photo hard drive
+## The hard drives
 
-My Immich photos live on a hard drive (HDD). The trick is to mount it on the Proxmox **host**, then share it into the container:
+I use two hard drives (HDD), both mounted on the Proxmox **host**:
+
+- **Media drive (1 TB)** at `/mnt/media`, shared with Jellyfin and the downloads container.
+- **Backup drive** at `/mnt/photos`, used only by Proxmox Backup Server. It used to hold my Immich photos, which is where the folder name comes from.
+
+To mount the media drive, find its UUID:
 
 ```bash
-mkdir -p /mnt/photos
-mount /dev/sdb1 /mnt/photos
-chown -R 1000:1000 /mnt/photos
+blkid
 ```
 
-Then add this line to `/etc/pve/lxc/100.conf`:
+Then add a line like this to `/etc/fstab`, and run `mount -a`:
 
 ```text
-lxc.mount.entry: /mnt/photos mnt/photos none bind,create=dir 0 0
+UUID=<drive-uuid> /mnt/media ext4 defaults,nofail 0 2
 ```
 
+`nofail` lets Proxmox start even if the drive is unplugged. After that, a bind mount in each container's config shares the folder.
+
 > [!WARNING]
-> Always run `chown` on the host, never inside the container. Unprivileged containers shift user IDs by 100000, so the container can't change ownership of the drive itself.
+> Always run `chown` on the host, never inside the container. Unprivileged containers shift user IDs by 100000, so user 1000 in the container is 101000 on the host.
 
-I tried passing the raw drive through first, but unprivileged LXC blocked it. The bind mount is the one that works.
+I tried passing a raw drive through first, but unprivileged LXC blocked it. The bind mount is the one that works.
 
-If the drive gets unplugged and plugged back in, the old mount can go stale and show input/output errors. An `fstab` entry with the `nofail` option helps it come back cleanly.
+If a drive gets unplugged and plugged back in, the old mount can go stale and show input/output errors. Remount it on the host, then restart the containers that use it.
 
 **Next:** [Setting up docker-host](02-docker-host.md)

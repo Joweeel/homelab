@@ -152,10 +152,7 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 | [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) |
 | [HTTPS and DNS](docs/07-https-and-dns.md) | Private `.lan` names, certificates and the firewall |
 | [Remote access](docs/08-netbird.md) | NetBird, so I can get in from anywhere |
-| [HTTPS and DNS](docs/07-https-and-dns.md) | Private `.lan` names, certificates and the firewall |
-| [Remote access](docs/08-netbird.md) | NetBird, so I can get in from anywhere |
 | [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
-| [Backups](docs/09-backups.md) | Proxmox Backup Server and what it covers |
 | [Backups](docs/09-backups.md) | Proxmox Backup Server and what it covers |
 | [Troubleshooting](docs/troubleshooting.md) | Things that broke and how I fixed them |
 
