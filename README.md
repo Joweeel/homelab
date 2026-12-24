@@ -22,7 +22,6 @@
   <a href="docs/02-docker-host.md"><b>Docker host</b></a> &nbsp;·&nbsp;
   <a href="docs/03-networking.md"><b>Networking</b></a> &nbsp;·&nbsp;
   <a href="docs/04-services.md"><b>Services</b></a> &nbsp;·&nbsp;
-  <a href="docs/05-ai-stack.md"><b>AI stack</b></a> &nbsp;·&nbsp;
   <a href="docs/troubleshooting.md"><b>Troubleshooting</b></a>
 </p>
 
@@ -163,7 +162,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 | [Networking](docs/03-networking.md) | AdGuard, NetBird and HTTPS without headaches |
 | [Services](docs/04-services.md) | What each stack does and how it's set up |
 | [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) |
-| [The AI stack](docs/05-ai-stack.md) | Ollama, OmniRoute, Open WebUI and Honcho memory, and how they connect |
 | [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
 | [Troubleshooting](docs/troubleshooting.md) | Things that broke and how I fixed them |
 

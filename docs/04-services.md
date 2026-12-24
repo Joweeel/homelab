@@ -40,7 +40,6 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 
 ## Local AI
 
-Ollama, OmniRoute, Open WebUI and Honcho live in their own container (CT 101 at `192.168.1.52`). Open WebUI runs on port 3001 there. The full setup is in [The AI stack](05-ai-stack.md).
 
 ## Keeping things updated
 
@@ -52,4 +51,3 @@ docker compose logs --tail 30  # check that it came back happy
 
 Watchtower and Autoheal run on docker-host too, to keep containers updated and restart any that stop responding.
 
-**Previous:** [Networking](03-networking.md) · **Next:** [The AI stack](05-ai-stack.md)
