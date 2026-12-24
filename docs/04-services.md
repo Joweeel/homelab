@@ -4,12 +4,11 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 
 ## core
 
-- **Vaultwarden** (port 8080) needs HTTPS because browsers only allow the password-vault crypto on a secure connection. Open it through the Tailscale HTTPS address, never the raw port.
+- **Vaultwarden** (port 8080) needs HTTPS because browsers only allow the password-vault crypto on a secure connection. Open it at its `.lan` HTTPS address, never the raw port.
 - **AdGuard Home** runs with `network_mode: host`.
 
 ## automation
 
-**n8n** (port 5678) shows a secure-cookie error over plain HTTP. Setting `N8N_SECURE_COOKIE=false` fixes it.
 
 ## media
 
@@ -41,7 +40,6 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 
 ## Local AI
 
-Ollama, OmniRoute, Open WebUI and Honcho live in their own container (CT 101 at `192.168.1.52`). Open WebUI runs on port 3001 there, and is published over HTTPS with `tailscale serve` on port 8443. The full setup is in [The AI stack](05-ai-stack.md).
 
 ## Keeping things updated
 
@@ -53,4 +51,3 @@ docker compose logs --tail 30  # check that it came back happy
 
 Watchtower and Autoheal run on docker-host too, to keep containers updated and restart any that stop responding.
 
-**Previous:** [Networking](03-networking.md) · **Next:** [The AI stack](05-ai-stack.md)

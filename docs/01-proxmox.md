@@ -41,8 +41,9 @@ apt update && apt full-upgrade
 | ID | Name | IP | What it does |
 | --- | --- | --- | --- |
 | 100 | `docker-host` | 192.168.1.51 | Runs nearly every app, as Docker stacks |
-| 101 | `ollama` | 192.168.1.52 | The AI stack: Ollama, OmniRoute, Open WebUI and Honcho memory |
 | 102 | `nginxproxymanager` | 192.168.1.12 | Friendly `.lan` names |
+| 104 | `downloads` | 192.168.1.54 | Gluetun, qBittorrent and the Arr apps |
+| 105 | `pbs` | 192.168.1.55 | Proxmox Backup Server |
 
 I use containers (LXC) instead of full VMs because they're much lighter, and with 16 GB of RAM every gigabyte counts. Only a few things get their own container. The rest live inside `docker-host`.
 

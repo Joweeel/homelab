@@ -32,7 +32,7 @@ Open `http://192.168.1.51:7575`. The first visit walks you through creating an a
 3. Fill in the name, the URL and the icon.
 4. Turn on **ping**, and you get a green or red status dot.
 
-For apps that need HTTPS, use the Tailscale HTTPS address as the link.
+For apps that need HTTPS, use the `.lan` HTTPS address as the link.
 
 ## The Uptime Kuma widget
 

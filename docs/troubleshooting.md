@@ -6,16 +6,16 @@ Everything here actually happened to me. Find the symptom, then jump to the fix.
 
 **You'll see:** `dial tcp: lookup ... on [fd7a:115c:a1e0::53]:53: server misbehaving`
 
-**Why:** Tailscale's DNS (MagicDNS) rewrote `/etc/resolv.conf`.
+**Why:** the VPN client rewrote `/etc/resolv.conf`.
 
 **Fix:**
 
 ```bash
-tailscale set --accept-dns=false
+netbird down && netbird up --disable-dns
 echo -e "nameserver 1.1.1.1\nnameserver 8.8.8.8" > /etc/resolv.conf
 ```
 
-It can come back after Tailscale restarts, so reapply it if it does. Containers copy DNS settings when they're created, so recreate any that were started while it was broken.
+It can come back after the VPN restarts, so reapply it if it does. Containers copy DNS settings when they're created, so recreate any that were started while it was broken.
 
 ## A container can't reach the internet
 
@@ -49,24 +49,9 @@ Fix your `.env`, then recreate the container. A restart isn't enough:
 docker compose up -d --force-recreate
 ```
 
-## Immich won't start after I replugged the hard drive
+## Backups fail after I replugged the hard drive
 
 `/mnt/photos` shows input/output errors because the old mount went stale. Remount it on the **Proxmox host**, not inside the container, and fix the ownership there too. See [Proxmox](01-proxmox.md).
-
-## Vaultwarden stopped loading everywhere
-
-A `tailscale serve` rule was proxying `https://localhost:8080` instead of `http://localhost:8080`. Reset it and set it again:
-
-```bash
-tailscale serve reset
-tailscale serve --bg http://localhost:8080
-```
-
-`reset` clears every mapping, so re-add your other ones too.
-
-## Brave can't open `*.ts.net`
-
-Turn off Brave's **Use secure DNS** setting. It overrides Tailscale's DNS.
 
 ## Homarr's Uptime Kuma widget says 404
 
@@ -96,22 +81,6 @@ git push
 ```
 
 Don't paste README HTML into GitHub's web editor. It flattens the layout.
-
-## Open WebUI says "no models available"
-
-Open WebUI can't list models from OmniRoute. See [the AI stack guide](05-ai-stack.md#3-open-webui-pointed-at-omniroute). The usual causes are a wrong or revoked OmniRoute key, or an old key saved in Open WebUI's own settings, which win over `.env`.
-
-## OmniRoute returns 401
-
-The key was refreshed, deleted or never copied correctly. Create a new one, copy it the moment it appears, and update every place that uses it. Then recreate the containers that read it:
-
-```bash
-docker compose up -d --force-recreate
-```
-
-## Honcho won't start: the vector size doesn't match
-
-Honcho's database defaults to 1536-number embeddings. If your embeddings model makes a different size (mine makes 768), set `EMBEDDING_VECTOR_DIMENSIONS` and run `scripts/configure_embeddings.py` **before** anything is stored. After that, it refuses to change. The full order is in [the AI stack guide](05-ai-stack.md#4-honcho-the-memory).
 
 ## A container's disk is almost full
 

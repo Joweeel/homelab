@@ -16,7 +16,7 @@ device -> AdGuard (DNS: *.lan -> NPM) -> Nginx Proxy Manager (HTTPS + client cer
 
 - AdGuard has a DNS rewrite: `*.lan` points to `192.168.1.12` (NPM). So `homarr.lan`, `proxy.lan` and every other `.lan` name land on NPM.
 - NPM reads the name and forwards the request to the right container and port.
-- Away from home, Tailscale's admin DNS setting uses AdGuard as the nameserver (with "Override DNS" on). With Tailscale on, `.lan` names work anywhere. With it off, the device uses normal internet DNS.
+- Away from home, NetBird uses AdGuard as the nameserver. With NetBird on, `.lan` names work anywhere. With it off, the device uses normal internet DNS.
 
 **Gotcha:** AdGuard only reads its config when it starts. After changing a rewrite or setting, restart it:
 
@@ -67,8 +67,8 @@ Docker published ports skip `ufw`, so anyone on the Wi-Fi could still open `192.
 | Container | File | Incoming traffic allowed |
 |-----------|------|--------------------------|
 | CT 100 docker-host | `100.fw` | Everything from NPM (`192.168.1.12`) and pve (`192.168.1.50`). From anyone: DNS (tcp and udp 53), DHCP (udp 67), Tailscale (udp 41641) and ping. All else is dropped. |
-| CT 101 ollama | `101.fw` | Everything from NPM, docker-host (`192.168.1.51`) and pve, plus ping. All else is dropped. |
 | CT 102 NPM | `102.fw` | From anyone: tcp 80 and 443 (the client certificate check is what stops strangers) and ping. Everything from docker-host and pve. All else is dropped. |
+| CT 104 downloads | `104.fw` | Everything from NPM (`192.168.1.12`) and pve (`192.168.1.50`). All else is dropped. |
 
 How the switches work:
 
@@ -91,5 +91,5 @@ Run these after turning the firewall on:
 ## Gotchas
 
 - In the CT 102 console, heredocs get garbled. Use `printf` one-liners instead.
-- The native Bitwarden and Immich apps may not support client certificates. They may need an exception, or use Tailscale instead.
-- Family members use Immich through Tailscale sharing: no certificates, and nothing exposed to the public internet.
+- The native Bitwarden and Immich apps may not support client certificates. They may need an exception.
+- Family members use Immich on the home network for now. The plan is to give them NetBird for when they are away, so nothing is exposed to the public internet.
