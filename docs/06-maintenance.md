@@ -27,27 +27,26 @@ On Proxmox I use `dist-upgrade` instead of `upgrade`, because Proxmox packages s
 
 ## Backups
 
-I use Proxmox's own backup, which copies a whole container, Docker volumes included.
+I use Proxmox Backup Server, which backs up whole containers, Docker volumes included. After the first backup, it only stores what changed. See [Backups](09-backups.md).
+
+To run one by hand on pve:
 
 ```bash
-mkdir -p /mnt/photos/backups
-pvesm add dir usb-backup --path /mnt/photos/backups --content backup
-vzdump 100 101 102 --storage usb-backup --mode snapshot --compress zstd
-ls -lh /mnt/photos/backups/dump/
+vzdump 100 102 104 --storage pbs --mode snapshot
+pvesm list pbs
 ```
 
-- The first two lines add a folder on the hard drive as a backup location.
 - `--mode snapshot` backs up without stopping the container.
-- `zstd` compresses it.
+- `pvesm list pbs` shows the backups you have.
 
-For a weekly one: **Datacenter → Backup → Add**, choose the storage, a schedule, the containers, and a retention (the last 3 or 4).
+To schedule them: **Datacenter → Backup → Add**, choose `pbs`, a schedule and the containers.
 
 > [!WARNING]
-> These backups sit on the same hard drive as the Immich photos, so one dead drive loses both. And the photos aren't in the container backups. A copy somewhere else is still on my to-do list.
+> The backup drive is plugged into the same machine it protects. A copy somewhere else is still on my to-do list.
 >
 > Backups contain API keys and passwords. Never put them in this repo.
 
-To restore: pick a backup under the storage in the Proxmox page and click **Restore**.
+To restore: pick a backup under `pbs` in the Proxmox page and click **Restore**.
 
 ## Giving a container more disk
 
@@ -55,13 +54,13 @@ Check what's free before handing anything out:
 
 ```bash
 pvesm status
-pct config 101 | grep rootfs
+pct config 100 | grep rootfs
 ```
 
 Then grow it. This works while the container is running:
 
 ```bash
-pct resize 101 rootfs +16G
+pct resize 100 rootfs +16G
 ```
 
 Check inside the container with `df -h /`. Never allocate more than `pvesm status` says is free, because over-promising can fill the pool and take every container down at once.
