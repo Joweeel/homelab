@@ -136,7 +136,7 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
 ## How it fits together
 
 <p align="center">
-  <img src="docs/images/architecture.svg" alt="Homelab diagram: a Proxmox host with docker-host, ollama and nginxproxymanager containers, a photo hard drive, and free cloud AI providers behind OmniRoute" width="100%">
+  <img src="docs/images/architecture.svg" alt="Homelab diagram: a Proxmox host with docker-host, downloads, nginxproxymanager and pbs containers, a media drive and a backup drive" width="100%">
 </p>
 
 Only a few things get their own container. Everything else is a Docker stack inside `docker-host`, which keeps the 16 GB of RAM from running out.
