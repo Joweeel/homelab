@@ -2,8 +2,6 @@
 
 I ran Homepage, Homarr and Glance side by side for a bit and kept **Homarr**. Homepage is all YAML, Glance is more of a feed and widget page, and Homarr is set up in the browser with drag and drop boards. That suited me best.
 
-<!-- 📸 docs/images/homarr-dashboard.png -->
-![My Homarr dashboard](../images/homarr-dashboard.png)
 
 ## Install it
 

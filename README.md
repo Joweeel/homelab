@@ -1,10 +1,3 @@
-<!--
-  SCREENSHOT SPOTS
-  Every picture below is a placeholder in docs/images/. To swap one, drop your own
-  screenshot in that folder with the SAME file name, then commit it.
-  Full checklist: docs/images/README.md
--->
-
 <div align="center">
 
 <img src="docs/images/banner.svg" alt="Homelab: a small rack that runs a lot of my life" width="100%">
@@ -39,11 +32,6 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
       <!-- 📸 docs/images/rack-photo.png -->
       <img src="docs/images/rack-photo.png" alt="The mini rack" width="100%">
       <br><sub><b>The rack</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <!-- 📸 docs/images/homarr-dashboard.png -->
-      <img src="docs/images/homarr-dashboard.png" alt="Homarr dashboard" width="100%">
-      <br><sub><b>The dashboard I open every day</b></sub>
     </td>
   </tr>
 </table>
@@ -157,12 +145,18 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 
 | Guide | What you'll get out of it |
 | --- | --- |
-| [Proxmox](docs/01-proxmox.md) | Install tips, repos, containers and the photo hard drive |
+| [Proxmox](docs/01-proxmox.md) | Install tips, repos, containers and the hard drives |
 | [Docker host](docs/02-docker-host.md) | Setting up the LXC that runs everything |
 | [Networking](docs/03-networking.md) | AdGuard, NetBird and HTTPS without headaches |
 | [Services](docs/04-services.md) | What each stack does and how it's set up |
 | [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) |
+| [HTTPS and DNS](docs/07-https-and-dns.md) | Private `.lan` names, certificates and the firewall |
+| [Remote access](docs/08-netbird.md) | NetBird, so I can get in from anywhere |
+| [HTTPS and DNS](docs/07-https-and-dns.md) | Private `.lan` names, certificates and the firewall |
+| [Remote access](docs/08-netbird.md) | NetBird, so I can get in from anywhere |
 | [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
+| [Backups](docs/09-backups.md) | Proxmox Backup Server and what it covers |
+| [Backups](docs/09-backups.md) | Proxmox Backup Server and what it covers |
 | [Troubleshooting](docs/troubleshooting.md) | Things that broke and how I fixed them |
 
 <details>
@@ -172,10 +166,8 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 
 - A container can lose its gateway after Proxmox reboots. Set `gw=` in the container's config on the host, not just inside it.
 - Changing a `.env` needs `docker compose up -d --force-recreate`. A plain restart keeps the old values.
-- A hardcoded AI model name will eventually 404. Check which models your key can use before blaming the network.
 - API keys are usually shown in full only once. Copy them the moment they appear, and update every app that uses them when you refresh one.
 - Docker's published ports skip `ufw`. Keep internal services off the network by joining a shared Docker network instead of publishing a port.
-- Set the size of an AI memory database's vectors before anything is stored. It can't be changed afterward.
 
 </details>
 

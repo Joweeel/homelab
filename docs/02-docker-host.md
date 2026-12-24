@@ -53,6 +53,14 @@ One folder per stack, so a change to one app never touches the others:
 ├── media/         Immich
 ├── monitoring/    Uptime Kuma, Beszel
 ├── securo/
+├── jellyfin/
+├── homeassistant/
+├── matter-hub/
+├── scanopy/
+├── jellyfin/
+├── homeassistant/
+├── matter-hub/
+├── scanopy/
 └── homarr/
 ```
 
