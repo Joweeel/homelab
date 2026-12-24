@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/banner.svg" alt="Homelab: a small rack that runs a lot of my life" width="100%">
+<img src="docs/images/banner.svg" alt="Homelab: a mini PC that runs a lot of my life" width="100%">
 
 <br>
 
@@ -22,19 +22,9 @@
 
 ## Hey, welcome to my homelab
 
-This is one HP ProDesk in a 10-inch mini rack, running Proxmox, Docker and a growing pile of self-hosted apps. I built it to learn how this stuff really works, to keep my own data at home, and because it's fun.
+This is one HP ProDesk mini PC, running Proxmox, Docker and a growing pile of self-hosted apps. I built it to learn how this stuff really works, to keep my own data at home, and because it's fun.
 
 This repo is the notebook I wish I'd had: how it's put together, the compose files I actually use, and the fixes for everything that broke along the way.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <!-- 📸 docs/images/rack-photo.png -->
-      <img src="docs/images/rack-photo.png" alt="The mini rack" width="100%">
-      <br><sub><b>The rack</b></sub>
-    </td>
-  </tr>
-</table>
 
 ## What's running
 
@@ -175,7 +165,7 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 
 ```text
 .
-├── docs/        Step-by-step guides, with screenshots in docs/images
+├── docs/        Step-by-step guides, with images in docs/images
 └── stacks/      Compose files and configs, one folder per stack
     ├── homarr/
     ├── downloads/       Gluetun, qBittorrent and the Arr apps

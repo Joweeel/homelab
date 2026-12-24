@@ -1,6 +1,6 @@
 # Proxmox: the foundation
 
-Everything in the rack runs on one HP ProDesk mini PC called `pve` (`192.168.1.50`). This page covers getting Proxmox on it and setting up the basics.
+Everything runs on one HP ProDesk mini PC called `pve` (`192.168.1.50`). This page covers getting Proxmox on it and setting up the basics.
 
 
 ## Installing it
