@@ -92,4 +92,4 @@ Run these after turning the firewall on:
 
 - In the CT 102 console, heredocs get garbled. Use `printf` one-liners instead.
 - The native Bitwarden and Immich apps may not support client certificates. They may need an exception, or use Tailscale instead.
-- Family members use Immich through Tailscale sharing: no certificates, and nothing exposed to the public internet.
+- Family members use Immich on the home network for now. The plan is to give them NetBird for when they are away, so nothing is exposed to the public internet.
