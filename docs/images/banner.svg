@@ -32,6 +32,6 @@
 
   <text x="70" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#f8fafc">Homelab</text>
   <rect x="72" y="172" width="150" height="6" rx="3" fill="url(#glow)"/>
-  <text x="70" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#cbd5e1">A small rack that runs a lot of my life</text>
-  <text x="70" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#94a3b8">Proxmox  ·  Docker  ·  Tailscale  ·  self-hosted everything</text>
+  <text x="70" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#cbd5e1">A mini PC that runs a lot of my life</text>
+  <text x="70" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#94a3b8">Proxmox  ·  Docker  ·  NetBird  ·  self-hosted everything</text>
 </svg>
