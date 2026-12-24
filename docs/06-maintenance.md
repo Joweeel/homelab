@@ -83,7 +83,7 @@ Use the smallest one that does the job.
 | One Docker stack | `cd /opt/stacks/<name> && docker compose restart` |
 | After changing `.env` or the compose file | `docker compose up -d --force-recreate` |
 | A system service (Beszel agent) | `systemctl restart beszel-agent` |
-| A whole container | `pct reboot 101` on the Proxmox host |
+| A whole container | `pct reboot 100` on the Proxmox host |
 
 A plain restart keeps the old settings, so any `.env` change needs `--force-recreate`.
 
