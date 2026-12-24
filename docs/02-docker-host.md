@@ -22,9 +22,9 @@ docker compose version
 
 The first line runs Docker's official install script. The next two just confirm Docker and the Compose plugin are in.
 
-## Let Tailscale use the TUN device
+## Let NetBird use the TUN device
 
-Tailscale needs `/dev/net/tun`, and containers don't get it by default. On the Proxmox **host**, add these lines to `/etc/pve/lxc/100.conf` and restart the container:
+NetBird needs `/dev/net/tun`, and containers don't get it by default. On the Proxmox **host**, add these lines to `/etc/pve/lxc/100.conf` and restart the container:
 
 ```text
 lxc.cgroup2.devices.allow: c 10:200 rwm
@@ -50,7 +50,6 @@ One folder per stack, so a change to one app never touches the others:
 ```text
 /opt/stacks/
 ├── core/          Vaultwarden, AdGuard Home
-├── automation/    n8n
 ├── media/         Immich
 ├── monitoring/    Uptime Kuma, Beszel
 ├── securo/

@@ -31,7 +31,7 @@ Only show things that are working. This repo is about the finished setup, not th
 
 Screenshots leak more than you'd think. Check each one for:
 
-- Your Tailscale network name (`*.ts.net`) and Tailscale IPs
+- Your NetBird network name and NetBird IPs
 - Email addresses and usernames
 - API keys or tokens, especially in Settings pages
 - Private photos in Immich, and client IPs in AdGuard

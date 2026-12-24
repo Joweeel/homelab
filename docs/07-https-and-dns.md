@@ -16,7 +16,7 @@ device -> AdGuard (DNS: *.lan -> NPM) -> Nginx Proxy Manager (HTTPS + client cer
 
 - AdGuard has a DNS rewrite: `*.lan` points to `192.168.1.12` (NPM). So `homarr.lan`, `proxy.lan` and every other `.lan` name land on NPM.
 - NPM reads the name and forwards the request to the right container and port.
-- Away from home, Tailscale's admin DNS setting uses AdGuard as the nameserver (with "Override DNS" on). With Tailscale on, `.lan` names work anywhere. With it off, the device uses normal internet DNS.
+- Away from home, NetBird uses AdGuard as the nameserver. With NetBird on, `.lan` names work anywhere. With it off, the device uses normal internet DNS.
 
 **Gotcha:** AdGuard only reads its config when it starts. After changing a rewrite or setting, restart it:
 

@@ -13,7 +13,7 @@
 
 <img src="https://img.shields.io/badge/Proxmox-VE-E57000?style=for-the-badge&logo=proxmox&logoColor=white" alt="Proxmox">
 <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
-<img src="https://img.shields.io/badge/Tailscale-Private_VPN-242424?style=for-the-badge&logo=tailscale&logoColor=white" alt="Tailscale">
+<img src="https://img.shields.io/badge/NetBird-Private_VPN-242424?style=for-the-badge" alt="NetBird">
 <img src="https://img.shields.io/badge/Debian-12-A81D33?style=for-the-badge&logo=debian&logoColor=white" alt="Debian">
 <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT license">
 
@@ -60,7 +60,7 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
     </td>
     <td width="33%" valign="top">
       <h3>🔐 Vaultwarden</h3>
-      My password manager, only reachable over HTTPS through Tailscale.
+      My password manager, only reachable over HTTPS.
       <br><sub>port 8080</sub>
     </td>
     <td width="33%" valign="top">
@@ -160,7 +160,7 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 | --- | --- |
 | [Proxmox](docs/01-proxmox.md) | Install tips, repos, containers and the photo hard drive |
 | [Docker host](docs/02-docker-host.md) | Setting up the LXC that runs everything |
-| [Networking](docs/03-networking.md) | AdGuard, Tailscale and HTTPS without headaches |
+| [Networking](docs/03-networking.md) | AdGuard, NetBird and HTTPS without headaches |
 | [Services](docs/04-services.md) | What each stack does and how it's set up |
 | [Dashboards](docs/dashboards/homarr.md) | [Homarr](docs/dashboards/homarr.md) |
 | [The AI stack](docs/05-ai-stack.md) | Ollama, OmniRoute, Open WebUI and Honcho memory, and how they connect |
@@ -172,7 +172,6 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 
 <br>
 
-- Tailscale's DNS can overwrite `/etc/resolv.conf` and break Docker pulls. Run it with `--accept-dns=false`.
 - A container can lose its gateway after Proxmox reboots. Set `gw=` in the container's config on the host, not just inside it.
 - Changing a `.env` needs `docker compose up -d --force-recreate`. A plain restart keeps the old values.
 - A hardcoded AI model name will eventually 404. Check which models your key can use before blaming the network.
