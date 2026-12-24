@@ -68,6 +68,7 @@ Docker published ports skip `ufw`, so anyone on the Wi-Fi could still open `192.
 |-----------|------|--------------------------|
 | CT 100 docker-host | `100.fw` | Everything from NPM (`192.168.1.12`) and pve (`192.168.1.50`). From anyone: DNS (tcp and udp 53), DHCP (udp 67), Tailscale (udp 41641) and ping. All else is dropped. |
 | CT 102 NPM | `102.fw` | From anyone: tcp 80 and 443 (the client certificate check is what stops strangers) and ping. Everything from docker-host and pve. All else is dropped. |
+| CT 104 downloads | `104.fw` | Everything from NPM (`192.168.1.12`) and pve (`192.168.1.50`). All else is dropped. |
 
 How the switches work:
 
@@ -90,5 +91,5 @@ Run these after turning the firewall on:
 ## Gotchas
 
 - In the CT 102 console, heredocs get garbled. Use `printf` one-liners instead.
-- The native Bitwarden and Immich apps may not support client certificates. They may need an exception, or use Tailscale instead.
+- The native Bitwarden and Immich apps may not support client certificates. They may need an exception.
 - Family members use Immich on the home network for now. The plan is to give them NetBird for when they are away, so nothing is exposed to the public internet.

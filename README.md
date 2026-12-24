@@ -64,71 +64,71 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
     </td>
     <td width="33%" valign="top">
       <h3>📸 Immich</h3>
-      Photo backup that lives on my own hard drive (HDD) instead of someone else's cloud.
+      Photo backup on my own server instead of someone else's cloud.
       <br><sub>port 2283</sub>
     </td>
   </tr>
   <tr>
-    <td valign="top">
-      <h3>⚙️ n8n</h3>
-      Automations. Next up: controlling the server from a Telegram bot.
-      <br><sub>port 5678</sub>
+    <td width="33%" valign="top">
+      <h3>🎬 Jellyfin</h3>
+      My own streaming service for movies and shows.
+      <br><sub>port 8096</sub>
     </td>
-    <td valign="top">
+    <td width="33%" valign="top">
+      <h3>📥 Arr apps + qBittorrent</h3>
+      Find and organize media, with downloads locked behind a VPN by Gluetun.
+      <br><sub>on their own LXC</sub>
+    </td>
+    <td width="33%" valign="top">
+      <h3>🏠 Home Assistant</h3>
+      Runs my smart home, with Alexa voice control through Matter Hub.
+      <br><sub>port 8123</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
       <h3>📈 Uptime Kuma</h3>
       Tells me when something stops responding.
       <br><sub>port 3001</sub>
     </td>
-    <td valign="top">
+    <td width="33%" valign="top">
       <h3>📊 Beszel</h3>
       Lightweight CPU, RAM and disk stats for the box.
       <br><sub>port 8090</sub>
     </td>
+    <td width="33%" valign="top">
+      <h3>🗺️ Scanopy</h3>
+      Maps what's on my network.
+      <br><sub>port 60072</sub>
+    </td>
   </tr>
   <tr>
-    <td valign="top">
+    <td width="33%" valign="top">
       <h3>💰 Securo</h3>
       Personal finance tracking, fully self-hosted.
       <br><sub>port 3002</sub>
     </td>
-    <td valign="top">
-      <h3>🤖 Ollama + Open WebUI</h3>
-      Local models and a chat page, in their own container so they can't hog the rest.
-      <br><sub>port 3001 on its own LXC</sub>
-    </td>
-    <td valign="top">
+    <td width="33%" valign="top">
       <h3>🧭 Homarr</h3>
       The dashboard that ties everything together.
       <br><sub>port 7575</sub>
     </td>
-  </tr>
-  <tr>
-    <td valign="top">
+    <td width="33%" valign="top">
       <h3>🔀 Nginx Proxy Manager</h3>
       Friendly <code>.lan</code> names instead of IPs and ports.
       <br><sub>port 81 on its own LXC</sub>
     </td>
-    <td valign="top">
-      <h3>🌐 Tailscale</h3>
-      The private way in from my phone and laptop, from anywhere.
-      <br><sub>on the host and in docker-host</sub>
-    </td>
   </tr>
   <tr>
-    <td valign="top">
-      <h3>🔀 OmniRoute</h3>
-      One address for many free AI providers, with fallback when one runs out.
-      <br><sub>port 20128 on the AI LXC</sub>
+    <td width="33%" valign="top">
+      <h3>🌐 NetBird</h3>
+      The private way in from my own devices when I am away.
+      <br><sub>on the host and in docker-host</sub>
     </td>
-    <td valign="top">
-      <h3>🧠 Honcho</h3>
-      Long-term memory, so every chat can remember what I've told it.
-      <br><sub>port 8000, internal only</sub>
-    </td>
-    <td valign="top">
-      <h3>💾 Backups</h3>
-      Whole-container backups with Proxmox's own tool, kept on the hard drive.
-      <br><sub>see the maintenance guide</sub>
+    <td width="33%" valign="top">
+      <h3>💾 Proxmox Backup Server</h3>
+      Container backups that only store what changed, kept on a separate hard drive.
+      <br><sub>port 8007 on its own LXC</sub>
     </td>
   </tr>
 </table>
@@ -189,10 +189,11 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 ├── docs/        Step-by-step guides, with screenshots in docs/images
 └── stacks/      Compose files and configs, one folder per stack
     ├── homarr/
-    ├── omniroute/
-    ├── chat/            Open WebUI
-    ├── honcho/
-    └── honcho-bridge/
+    ├── downloads/       Gluetun, qBittorrent and the Arr apps
+    ├── homeassistant/
+    ├── jellyfin/
+    ├── matter-hub/
+    └── scanopy/
 ```
 
 </details>

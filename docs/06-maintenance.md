@@ -6,7 +6,7 @@ The boring stuff that keeps it all running.
 
 Beszel shows a count of waiting updates per machine. A fresh container starts with a lot of them.
 
-**Containers (docker-host, ollama, nginxproxymanager):**
+**Containers (docker-host, nginxproxymanager, downloads, pbs):**
 
 ```bash
 apt update
@@ -74,7 +74,6 @@ docker builder prune -af  # old build cache, safe
 docker image prune -f     # leftover unused images
 ```
 
-The Honcho build alone leaves a lot of cache. Unused Ollama models can go with `ollama rm <name>`.
 
 ## Restarting things
 
@@ -84,7 +83,7 @@ Use the smallest one that does the job.
 | --- | --- |
 | One Docker stack | `cd /opt/stacks/<name> && docker compose restart` |
 | After changing `.env` or the compose file | `docker compose up -d --force-recreate` |
-| A system service (Ollama, Beszel agent) | `systemctl restart ollama` or `systemctl restart beszel-agent` |
+| A system service (Beszel agent) | `systemctl restart beszel-agent` |
 | A whole container | `pct reboot 101` on the Proxmox host |
 
 A plain restart keeps the old settings, so any `.env` change needs `--force-recreate`.
@@ -93,13 +92,13 @@ A plain restart keeps the old settings, so any `.env` change needs `--force-recr
 
 The **hub** (the web page) runs as a Docker stack on docker-host. Each machine gets a small **agent**:
 
-1. In Beszel, click **Add System** and enter the machine's name and IP (`192.168.1.50` for pve, `.52` for ollama, `.12` for the proxy).
+1. In Beszel, click **Add System** and enter the machine's name and IP (`192.168.1.50` for pve, `.54` for downloads, `.12` for the proxy).
 2. Copy the install command from the dialog's **binary** tab and run it on that machine.
 3. Check it with `systemctl status beszel-agent --no-pager`.
-4. Behind a firewall (like `ufw` on ollama), let only docker-host in:
+4. Behind a firewall (like `ufw`), let only docker-host in:
 
 ```bash
 ufw allow from 192.168.1.51 to any port 45876 proto tcp
 ```
 
-**Previous:** [The AI stack](05-ai-stack.md)
+**Previous:** [Services](04-services.md)

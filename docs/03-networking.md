@@ -22,6 +22,6 @@ Nginx Proxy Manager lives in its own container at `192.168.1.12`, with the admin
 
 ## A weird browser problem
 
-On one laptop, every `*.ts.net` address stopped working in Brave, but worked fine in Chrome and curl. The culprit was Brave's **Use secure DNS** setting, which overrides Tailscale's DNS. Turning it off fixed it.
+Back when I used Tailscale, every `*.ts.net` address stopped working in Brave, but worked fine in Chrome and curl. The culprit was Brave's **Use secure DNS** setting, which overrides Tailscale's DNS. Turning it off fixed it.
 
 **Previous:** [Docker host](02-docker-host.md) · **Next:** [Services](04-services.md)
