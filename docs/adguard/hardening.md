@@ -2,7 +2,6 @@
 
 AdGuard Home runs on `docker-host` (CT 100) in the `core` stack. This page covers how DNS flows through the homelab, how I checked that blocking really works, and what is still on my to-do list.
 
-![AdGuard Home dashboard](../images/adguard-home.png)
 
 ## How DNS flows
 

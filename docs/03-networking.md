@@ -2,8 +2,6 @@
 
 The goal here is simple: ads blocked everywhere at home, and a safe way to reach everything from anywhere else.
 
-<!-- 📸 docs/images/adguard-home.png -->
-![AdGuard Home dashboard](images/adguard-home.png)
 
 ## AdGuard Home does DNS and DHCP
 
