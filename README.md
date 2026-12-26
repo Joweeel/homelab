@@ -125,6 +125,11 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
       Many free AI services behind one address, as a backup when a limit runs out.
       <br><sub>port 3001 on the AI LXC</sub>
     </td>
+    <td width="33%" valign="top">
+      <h3>🗞️ The Morning Paper</h3>
+      My own app: mail, news, weather and calendar as a newspaper. <a href="https://github.com/Joweeel/morning-paper">Code here</a>.
+      <br><sub>port 8095</sub>
+    </td>
   </tr>
 </table>
 

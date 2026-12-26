@@ -29,6 +29,7 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 | `homeassistant` | Smart home | 8123 |
 | `matter-hub` | Connects Home Assistant to Alexa | 8482 |
 | `scanopy` | Network map | 60072 |
+| `morning-paper` | My own newspaper app, from [its own repo](https://github.com/Joweeel/morning-paper) | 8095 |
 
 The downloads stack (Gluetun, qBittorrent and the Arr apps) runs in its own container, CT 104. The AI apps run in CT 101, covered in [AI tools](10-ai-tools.md).
 
