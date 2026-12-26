@@ -1,0 +1,27 @@
+# FreeLLMAPI: one address for many free AI tiers. Home network only, never expose to the internet.
+services:
+  freellmapi:
+    image: ghcr.io/tashfeenahmed/freellmapi:v0.16.87
+    container_name: freellmapi
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      FREELLMAPI_HOST_BIND: 192.168.1.56
+    ports:
+      - "192.168.1.56:3001:3001"
+    volumes:
+      - freellmapi-data:/app/server/data
+    mem_limit: 512m
+    cpus: 0.5
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/ping').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+volumes:
+  freellmapi-data:

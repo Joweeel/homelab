@@ -34,11 +34,12 @@ Renaming (instead of deleting) means you can switch them back later. Then in the
 apt update && apt full-upgrade
 ```
 
-## My four containers
+## My five containers
 
 | ID | Name | IP | What it does |
 | --- | --- | --- | --- |
 | 100 | `docker-host` | 192.168.1.51 | Runs nearly every app, as Docker stacks |
+| 101 | `ai-tools` | 192.168.1.56 | My AI apps, capped at 2 cores and 3 GB of RAM |
 | 102 | `nginxproxymanager` | 192.168.1.12 | Friendly `.lan` names |
 | 104 | `downloads` | 192.168.1.54 | Gluetun, qBittorrent and the Arr apps |
 | 105 | `pbs` | 192.168.1.55 | Proxmox Backup Server |

@@ -6,7 +6,7 @@ The boring stuff that keeps it all running.
 
 Beszel shows a count of waiting updates per machine. A fresh container starts with a lot of them.
 
-**Containers (docker-host, nginxproxymanager, downloads, pbs):**
+**Containers (docker-host, ai-tools, nginxproxymanager, downloads, pbs):**
 
 ```bash
 apt update

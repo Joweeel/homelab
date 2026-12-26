@@ -1,0 +1,8 @@
+# Goes next to the docker-compose.yml that comes with OpenMAIC.
+services:
+  openmaic:
+    mem_limit: 1536m
+    volumes:
+      - ./openmaic.yml:/app/openmaic.yml:ro
+  postgres:
+    mem_limit: 384m
