@@ -38,6 +38,7 @@ text{font-family:"Segoe UI",Helvetica,Arial,sans-serif;fill:#94a3b8;font-size:12
 <rect class="app" x="456" y="392" width="170" height="42" rx="9"/><text class="a" x="541" y="418">Scanopy</text>
 <rect class="app" x="88" y="464" width="170" height="42" rx="9"/><text class="a" x="173" y="490">Securo</text>
 <rect class="app" x="272" y="464" width="170" height="42" rx="9"/><text class="a" x="357" y="490">Homarr</text>
+<rect class="app" x="456" y="464" width="170" height="42" rx="9"/><text class="a" x="541" y="490">Morning Paper</text>
 <text class="m" x="355" y="580">Every app is its own Docker stack in /opt/stacks</text>
 <text class="m" x="355" y="604">AdGuard also hands out IP addresses for the whole network</text>
 <rect class="box purple" x="690" y="195" width="440" height="165" rx="14"/>
