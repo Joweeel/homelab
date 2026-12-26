@@ -1,0 +1,20 @@
+services:
+  agentmemory:
+    image: ghumarerohit/agentmemory:0.9.40
+    container_name: agentmemory
+    restart: unless-stopped
+    environment:
+      EMBEDDING_PROVIDER: local
+      AGENTMEMORY_VIEWER_HOST: 0.0.0.0
+      III_TELEMETRY_ENABLED: "false"
+    ports:
+      - "192.168.1.56:3111:3111"
+      - "192.168.1.56:3113:3113"
+    volumes:
+      - agentmemory-data:/data
+    mem_limit: 1536m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  agentmemory-data:
