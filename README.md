@@ -108,13 +108,30 @@ This repo is the notebook I wish I'd had: how it's put together, the compose fil
       Container backups that only store what changed, kept on a separate hard drive.
       <br><sub>port 8007 on its own LXC</sub>
     </td>
+    <td width="33%" valign="top">
+      <h3>🎓 OpenMAIC</h3>
+      Turns a topic into an interactive lesson, with voices.
+      <br><sub>port 3000 on the AI LXC</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🧠 agentmemory</h3>
+      Lets my coding assistant remember things between sessions.
+      <br><sub>on the AI LXC, not open to the network</sub>
+    </td>
+    <td width="33%" valign="top">
+      <h3>🔁 FreeLLMAPI</h3>
+      Many free AI services behind one address, as a backup when a limit runs out.
+      <br><sub>port 3001 on the AI LXC</sub>
+    </td>
   </tr>
 </table>
 
 ## How it fits together
 
 <p align="center">
-  <img src="docs/images/architecture.svg" alt="Homelab diagram: a Proxmox host with docker-host, downloads, nginxproxymanager and pbs containers, a media drive and a backup drive" width="100%">
+  <img src="docs/images/architecture.svg" alt="Homelab diagram: a Proxmox host with docker-host, ai-tools, downloads, nginxproxymanager and pbs containers, a media drive and a backup drive" width="100%">
 </p>
 
 Only a few things get their own container. Everything else is a Docker stack inside `docker-host`, which keeps the 16 GB of RAM from running out.
@@ -144,6 +161,7 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 | [Remote access](docs/08-netbird.md) | NetBird, so I can get in from anywhere |
 | [Maintenance](docs/06-maintenance.md) | Updates, backups, more disk space and restarting things |
 | [Backups](docs/09-backups.md) | Proxmox Backup Server and what it covers |
+| [AI tools](docs/10-ai-tools.md) | OpenMAIC, agentmemory and FreeLLMAPI in their own container |
 | [Troubleshooting](docs/troubleshooting.md) | Things that broke and how I fixed them |
 
 <details>
@@ -167,6 +185,9 @@ Real `.env` files never get committed. The `.gitignore` takes care of that.
 .
 ├── docs/        Step-by-step guides, with images in docs/images
 └── stacks/      Compose files and configs, one folder per stack
+    ├── agentmemory/
+    ├── freellmapi/
+    ├── openmaic/
     ├── homarr/
     ├── downloads/       Gluetun, qBittorrent and the Arr apps
     ├── homeassistant/

@@ -30,7 +30,7 @@ Everything runs from `/opt/stacks/<name>/docker-compose.yml` on `docker-host`. H
 | `matter-hub` | Connects Home Assistant to Alexa | 8482 |
 | `scanopy` | Network map | 60072 |
 
-The downloads stack (Gluetun, qBittorrent and the Arr apps) runs in its own container, CT 104.
+The downloads stack (Gluetun, qBittorrent and the Arr apps) runs in its own container, CT 104. The AI apps run in CT 101, covered in [AI tools](10-ai-tools.md).
 
 ## Keeping things updated
 

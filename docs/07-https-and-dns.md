@@ -67,6 +67,7 @@ Docker published ports skip `ufw`, so anyone on the Wi-Fi could still open `192.
 | Container | File | Incoming traffic allowed |
 |-----------|------|--------------------------|
 | CT 100 docker-host | `100.fw` | Everything from NPM (`192.168.1.12`) and pve (`192.168.1.50`). From anyone: DNS (tcp and udp 53), DHCP (udp 67), Tailscale (udp 41641) and ping. All else is dropped. |
+| CT 101 ai-tools | `101.fw` | From the home network: OpenMAIC (tcp 3000) and SSH with a key. From pve: agentmemory (tcp 3111 and 3113). All else is dropped. |
 | CT 102 NPM | `102.fw` | From anyone: tcp 80 and 443 (the client certificate check is what stops strangers) and ping. Everything from docker-host and pve. All else is dropped. |
 | CT 104 downloads | `104.fw` | Everything from NPM (`192.168.1.12`) and pve (`192.168.1.50`). All else is dropped. |
 
